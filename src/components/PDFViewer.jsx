@@ -8,63 +8,73 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 
 function PDFViewer({ file }) {
   const [numPages, setNumPages] = useState(null);
+  const [pageNumber, setPageNumber] = useState(1);
   const [scale, setScale] = useState(1.2);
 
   function onDocumentLoadSuccess({ numPages }) {
     setNumPages(numPages);
-  }
-
-  function zoomIn() {
-    setScale((prev) => Math.min(prev + 0.2, 3));
-  }
-
-  function zoomOut() {
-    setScale((prev) => Math.max(prev - 0.2, 0.6));
-  }
-
-  function resetZoom() {
-    setScale(1.2);
+    setPageNumber(1);
   }
 
   return (
-    <div style={{ textAlign: "center" }}>
-      {/* Toolbar */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          gap: "10px",
-          marginBottom: "20px",
-        }}
-      >
-        <button onClick={zoomOut}>➖</button>
+    <div className="text-center">
 
-        <button onClick={resetZoom}>
+      {/* Navigation */}
+      <div className="flex justify-center items-center gap-4 mb-4">
+
+        <button
+          onClick={() => setPageNumber((p) => Math.max(1, p - 1))}
+          disabled={pageNumber === 1}
+          className="px-4 py-2 rounded bg-red-700 text-white disabled:bg-gray-300"
+        >
+          ◀ Previous
+        </button>
+
+        <span className="font-bold">
+          Page {pageNumber} / {numPages || 0}
+        </span>
+
+        <button
+          onClick={() =>
+            setPageNumber((p) => Math.min(numPages, p + 1))
+          }
+          disabled={pageNumber === numPages}
+          className="px-4 py-2 rounded bg-red-700 text-white disabled:bg-gray-300"
+        >
+          Next ▶
+        </button>
+
+      </div>
+
+      {/* Zoom */}
+      <div className="flex justify-center gap-3 mb-4">
+
+        <button onClick={() => setScale((s) => Math.max(0.6, s - 0.2))}>
+          ➖
+        </button>
+
+        <button onClick={() => setScale(1.2)}>
           {Math.round(scale * 100)}%
         </button>
 
-        <button onClick={zoomIn}>➕</button>
+        <button onClick={() => setScale((s) => Math.min(3, s + 0.2))}>
+          ➕
+        </button>
+
       </div>
 
       <Document
         file={file}
         onLoadSuccess={onDocumentLoadSuccess}
-        onLoadError={(error) => {
-          console.error(error);
-          alert(error.message);
-        }}
       >
-        {Array.from(new Array(numPages), (_, index) => (
-          <Page
-            key={index}
-            pageNumber={index + 1}
-            scale={scale}
-            renderTextLayer={false}
-            renderAnnotationLayer={false}
-          />
-        ))}
+        <Page
+          pageNumber={pageNumber}
+          scale={scale}
+          renderTextLayer={false}
+          renderAnnotationLayer={false}
+        />
       </Document>
+
     </div>
   );
 }
