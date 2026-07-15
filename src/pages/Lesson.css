@@ -1,38 +1,35 @@
 .lesson-container {
-  width: 100%;
-  max-width: 1800px;
-  margin: auto;
-  padding: 20px;
-  background: #f5f5f5;
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #f8fafc;
   min-height: 100vh;
-  box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
 }
 
 .lesson-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 25px;
+  margin-bottom: 24px;
 }
 
 .lesson-header a {
   text-decoration: none;
   color: #bc002d;
-  font-size: 22px;
-  font-weight: bold;
+  font-weight: 600;
+  font-size: 16px;
 }
 
 .lesson-title {
   margin: 0;
-  font-size: 40px;
-  color: #222;
+  font-size: 32px;
+  color: #1f2937;
 }
 
 .lesson-content {
   display: grid;
-  grid-template-columns: 1fr 380px;
-  gap: 25px;
+  grid-template-columns: 3fr 1fr;
+  gap: 24px;
   align-items: start;
 }
 
@@ -40,39 +37,39 @@
   background: white;
   border-radius: 18px;
   padding: 20px;
-  box-shadow: 0 8px 20px rgba(0,0,0,.08);
-  min-height: 800px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
 }
 
 .audio-section {
   background: white;
   border-radius: 18px;
   padding: 20px;
-  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
   position: sticky;
-  top: 20px;
-  max-height: calc(100vh - 40px);
-  overflow-y: auto;
+  top: 100px;
 }
 
-@media (max-width:1000px){
-
-.lesson-content{
-    grid-template-columns:1fr;
+.lesson-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
 }
 
-.audio-section{
-    position:static;
-}
+@media (max-width: 900px) {
+  .lesson-content {
+    grid-template-columns: 1fr;
+  }
 
-.lesson-header{
-    flex-direction:column;
-    align-items:flex-start;
-    gap:15px;
-}
+  .audio-section {
+    position: static;
+  }
 
-.lesson-title{
-    font-size:30px;
-}
+  .lesson-header {
+    flex-direction: column;
+    gap: 10px;
+  }
 
+  .lesson-title {
+    text-align: center;
+  }
 }

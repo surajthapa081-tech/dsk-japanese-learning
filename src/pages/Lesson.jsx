@@ -33,10 +33,12 @@ function Lesson() {
         </div>
       </div>
 
-      <LessonNavigation
-        currentLesson={lesson.id}
-        totalLessons={lessons.length}
-      />
+      <div className="lesson-footer">
+  <LessonNavigation
+    currentLesson={lesson.id}
+    totalLessons={lessons.length}
+  />
+</div>
     </div>
   );
 }
